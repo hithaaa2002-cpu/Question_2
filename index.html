@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Situational Awareness System</title>
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      color: white;
+      display: flex;
+      height: 100vh;
+      font-family: Arial;
+    }
+
+    canvas {
+      background: black;
+    }
+
+    .panel {
+      width: 300px;
+      padding: 10px;
+      background: #1a1a1a;
+      overflow-y: auto;
+    }
+
+    .alert {
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+    }
+
+    .safe { background: #1b5e20; }
+    .warning { background: #f9a825; color: black; }
+    .danger { background: #b71c1c; }
+
+    .controls {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    button {
+      margin: 5px;
+      padding: 8px 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="radar" width="700" height="700"></canvas>
+
+  <div class="panel">
+    <h3>Alerts Panel</h3>
+    <div id="alerts"></div>
+  </div>
+
+  <div class="controls">
+    <button onclick="zoomIn()">Zoom +</button>
+    <button onclick="zoomOut()">Zoom -</button>
+    <button onclick="addTarget()">Add Target</button>
+    <button onclick="removeTarget()">Remove Target</button>
+    <button onclick="toggleRun()">Start / Pause</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
